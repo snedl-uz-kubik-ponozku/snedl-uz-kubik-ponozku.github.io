@@ -4,9 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <link rel="alternate" type="application/rss+xml" title="Snědl už Kubík ponožku?" href="feed.xml">
+    <link rel="stylesheet" href="kubik.css">
     <title>Snědl už Kubík ponožku?</title>
 </head>
 <body style="text-align: center; font-size: xx-large; font-weight: bold;">
     Ne.
+    <div class="controls">
+        <button id="feed-button" type="button">donuť kubíka sníst ponožku</button>
+    </div>
+
+    <div id="scene" hidden>
+        <div id="head" role="img" aria-label="Kubík">
+            <div class="head-half head-bottom"></div>
+            <div class="head-half head-top"></div>
+        </div>
+        <canvas id="sock" width="300" height="543" role="img" aria-label="Ponožka"></canvas>
+        <canvas id="crumbs" aria-hidden="true"></canvas>
+        <div id="whip" role="img" aria-label="Bič" hidden></div>
+    </div>
+
+    <a class="rss" href="feed.xml">RSS</a>
+    <script src="kubik.js"></script>
 </body>
 </html>

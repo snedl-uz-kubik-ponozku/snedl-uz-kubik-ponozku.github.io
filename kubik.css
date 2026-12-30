@@ -1,0 +1,113 @@
+.controls {
+    margin-top: 24px;
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+/* Tlačítko, které vypadá jako obyčejný odkaz */
+.controls button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #00e;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.controls button.shout {
+    text-transform: uppercase;
+}
+
+.rss {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#scene {
+    --head: min(240px, 42vw, 45vh);
+    /* Řez hlavou: linka horního rtu je na 58. řádku z 88 */
+    --cut: calc(var(--head) * 58 / 88);
+    /* Pod nápisem a odkazem, s rezervou na zvedání hlavy */
+    --top: 155px;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#head {
+    position: absolute;
+    top: var(--top);
+    left: calc(50% - var(--head));
+    width: var(--head);
+    height: var(--head);
+}
+
+.head-half {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    background: url("images/pfp.webp") 0 0 / var(--head) var(--head) no-repeat;
+}
+
+.head-top {
+    top: 0;
+    height: var(--cut);
+    z-index: 3;
+    /* Žvýkání animuje kubik.js, každé kousnutí je náhodné */
+    transform-origin: 50% 100%;
+}
+
+.head-bottom {
+    top: var(--cut);
+    bottom: 0;
+    background-position-y: calc(-1 * var(--cut));
+    z-index: 1;
+}
+
+#sock {
+    position: absolute;
+    top: var(--top);
+    left: calc(50% + var(--head) * 0.2);
+    width: calc(var(--head) * 0.55);
+    height: auto;
+    z-index: 4;
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#sock.dragging,
+#whip.dragging {
+    cursor: grabbing;
+}
+
+/* Neviditelné místo pro chycení rukojeti, samotný bič kreslí kubik.js do #crumbs */
+#whip {
+    position: absolute;
+    top: -20px;
+    left: -32px;
+    width: 64px;
+    height: 84px;
+    z-index: 6;
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: none;
+}
+
+#crumbs {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+}
